@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,pdftitle={Fourier entropy and influence for signs of bilinear forms and other polynomial thresholds},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]\raggedbottom
+\title{\bfseries Fourier entropy and influence for signs of bilinear forms and other polynomial thresholds}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that the sign of every bilinear form with linear terms satisfies the Fourier entropy--influence inequality:
+its Fourier entropy is less than $11.83$ times its total influence, whatever the matrix. More generally this holds
+for polynomial threshold functions of every degree whose interaction graph has bounded chromatic number, with a
+constant which grows like the logarithm of that number. The proof splits the coordinates into two parts, adds the
+entropies of the two sets of Fourier coefficients, and applies to each part the inequality for linear threshold
+functions. A second argument, with random times of restriction, gives the dependence $2\log_2\kappa$ on the
+fractional chromatic number $\kappa$. The Fourier entropy--influence conjecture of Friedgut and Kalai remains open,
+also for quadratic thresholds.
+
+\smallskip\noindent\emph{MSC 2020:} 06E30, 42C10, 94A17.
+\emph{Keywords:} Fourier entropy, influence, polynomial threshold function, random restriction.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Logarithms written $\log_2$ are to base $2$ and $\ln$ is natural. For a sign $f:\{-1,1\}^n\to\{-1,1\}$ let
+$X\subseteq\{1,\dots,n\}$ be a random set with $\Pr(X=S)=\hat f(S)^2$. The Fourier entropy $H(f)$ is the entropy of
+$X$ in bits, the influence of the coordinate $i$ is $\Inf_i(f)=\Pr(i\in X)$, and the total influence is
+$I(f)=\sum_i\Inf_i(f)$. Friedgut and Kalai~\cite{FK} conjectured that $H(f)\le C\,I(f)$ with an absolute constant
+$C$.
+
+\emph{Earlier work.} The conjecture has been proved, among other classes, for symmetric functions and read-once
+decision trees~\cite{OWZ} and for read-$k$ decision trees~\cite{WWW}, and O'Donnell and Tan~\cite{OT} showed how it
+passes through composition. Chakraborty, Karmalkar, Kundu, Lokam and Saurabh~\cite{CKKLS} proved it with high
+probability for random linear thresholds and wrote that their techniques do not seem to generalize even to polynomial
+thresholds of degree $2$; the general entropy bounds for thresholds of degree $d$ grow with the dimension
+\cite{CKLS,CKKLS}. For all linear threshold functions the inequality was proved in~\cite[Theorem~A]{YS}, a preprint,
+with a constant $C_*<8.937$; that theorem is the only outside input of Theorem~\ref{th:colour}. Polynomial thresholds
+in which every variable lies in a bounded number of monomials were treated in~\cite{PTF}.
+
+\begin{theorem}\label{th:colour}
+Let the coordinates be partitioned into classes $V_1,\dots,V_k$, and let $C\ge0$ be such that $H(g)\le C\,I(g)$ for
+every restriction $g$ of $f$ which leaves the coordinates of one class free and fixes all the others. Then
+\[
+ H(f)\le\Bigl(C+\frac{2}{\ln2}\,\lceil\log_2k\rceil\Bigr)I(f).
+\]
+\end{theorem}
+
+The interaction graph of a multilinear polynomial $P$ has the variables as vertices, and two of them are joined when
+some monomial of $P$ with a nonzero coefficient contains both. Fix a value $\pm1$ for $\operatorname{sgn}0$. When the
+variables outside an independent set of this graph are fixed, $P$ becomes affine, so that the restriction of
+$\operatorname{sgn}P$ is a linear threshold function. Theorem~\ref{th:colour} therefore gives the following.
+
+\begin{corollary}\label{cor:ptf}
+Let $f=\operatorname{sgn}P$ and suppose that the interaction graph of $P$ can be coloured with $k$ colours. Then
+$H(f)\le(C_*+\frac{2}{\ln2}\lceil\log_2k\rceil)I(f)$. In particular, for all integers $m,n$, every real
+$m\times n$ matrix $M$, all vectors $a\in\mathbb R^m$, $b\in\mathbb R^n$ and every $\theta\in\mathbb R$, the sign
+\[
+ f(x,y)=\operatorname{sgn}\bigl(x^{\mathsf T}My+a\cdot x+b\cdot y-\theta\bigr),\qquad
+ x\in\{-1,1\}^m,\ y\in\{-1,1\}^n,
+\]
+satisfies $H(f)<11.83\,I(f)$.
+\end{corollary}
+\begin{proof}[Proof of Corollary~\ref{cor:ptf}]
+Apply Theorem~\ref{th:colour} with the colour classes and $C=C_*$: on each class the restrictions of $f$ are linear
+thresholds, so \cite[Theorem~A]{YS} applies. For the bilinear sign the classes are the variables $x$ and the variables
+$y$, and $C_*+2/\ln2<11.83$.
+\end{proof}
+
+For example the energy of an Ising system on a bipartite graph, with arbitrary couplings and external field, compared
+with a level $\theta$, is such a function. The degree of $P$ plays no role in Corollary~\ref{cor:ptf}: what counts is
+the number of colours. If every variable lies in at most $r$ monomials of degree at most $d$, then $r(d-1)+1$ colours
+suffice.
+
+For a large number of colours a finer argument does better. It allows a random set of free coordinates in place of
+a colouring.
+
+\begin{theorem}\label{th:fraction}
+Let $\kappa\ge1$ and let $A$ be a random set of coordinates which contains each coordinate with probability at least
+$1/\kappa$. Let $C\ge0$ be such that $H(g)\le C\,I(g)$ for every restriction $g$ of $f$ whose free coordinates lie in
+one of the possible values of $A$. Then
+\[
+ H(f)\le\Bigl(C+2\log_2\kappa+\frac{6}{\ln2}\Bigr)I(f).
+\]
+\end{theorem}
+
+A fractional colouring of weight $\kappa$ of the interaction graph gives such a random independent set. Hence
+$H(\operatorname{sgn}P)\le(17.6+2\log_2\kappa)\,I(\operatorname{sgn}P)$ when the fractional chromatic number of the
+graph is at most $\kappa$. Theorem~\ref{th:fraction} follows from an inequality for an arbitrary partition, stated
+as Theorem~\ref{th:partition}.
+
+The number of classes cannot simply be removed from Theorem~\ref{th:colour}. If each class is a single coordinate,
+then every restriction in the hypothesis is a constant or $\pm x_i$, one may take $C=0$, and a bound independent of
+$k$ would be the conjecture itself.
+
+\section{Two parts}\label{sec:two}
+For a set $A$ of coordinates let $f_A$ be the restriction of $f$ obtained by fixing the coordinates outside $A$ at
+independent uniform values, and put $I_A(f)=\sum_{i\in A}\Inf_i(f)$. Parseval's identity, applied to the fixed
+variables, shows that the law of $X\cap A$ is the average over the fixed values of the spectral laws of $f_A$, and
+that $\E I(f_A)=I_A(f)$. Write $H(Y)$ also for the entropy in bits of a random variable $Y$, and
+$c=2/\ln2$.
+
+The first lemma bounds what one coordinate can cost. It is \cite[Lemma~3]{One}, where $c$ is also shown to be
+sharp; the proof is short and we repeat it.
+
+\begin{lemma}\label{lem:one}
+For every coordinate $i$, with $g_\pm$ the two restrictions $x_i=\pm1$,
+\[
+ H(X\setminus\{i\})\le\tfrac12H(g_+)+\tfrac12H(g_-)+c\,\Inf_i(f).
+\]
+\end{lemma}
+\begin{proof}
+For $T$ not containing $i$ put $u=\hat f(T)$, $v=\hat f(T\cup\{i\})$ and $w=u^2+v^2$. The two restrictions have the
+coefficients $u\pm v$ at $T$. The difference between $H(X\setminus\{i\})$ and the average of $H(g_+),H(g_-)$ is the
+mutual information between a uniform bit $b$ and a set drawn from the spectral law of $g_b$, which equals
+\[
+ \sum_{T}\frac{w\,\varphi(a)}{\ln2},\qquad a=\frac{2|uv|}{w},\qquad
+ \varphi(a)=\frac{(1+a)\ln(1+a)+(1-a)\ln(1-a)}{2},
+\]
+the sum being over $T$ with $w>0$. Here $\varphi(a)\le1-\sqrt{1-a^2}$ on $[0,1]$: both sides vanish at $0$ together
+with their first derivatives, and the second derivatives are $(1-a^2)^{-1}\le(1-a^2)^{-3/2}$. Hence
+$w\,\varphi(a)\le w-|u^2-v^2|=2\min(u^2,v^2)\le2v^2$, and $\sum_Tv^2=\Inf_i(f)$.
+\end{proof}
+
+\begin{lemma}\label{lem:proj}
+For every set $A$ of coordinates, $H(X\cap A)\le\E H(f_A)+c\,I_{A^{\mathsf c}}(f)$.
+\end{lemma}
+\begin{proof}
+Fix the coordinates outside $A$ one at a time. Let $g$ be a restriction met on the way, with free set $B\supset A$,
+let $i\in B\setminus A$, and let $Y$ be a set with the spectral law of $g$. The law of $Y\cap A$ is the average of
+the laws of the traces on $A$ of the spectral sets of the two restrictions of $g$ at $i$. Passing to traces on $A$
+cannot increase the mutual information with the value of $x_i$, so by Lemma~\ref{lem:one} the entropy of $Y\cap A$
+exceeds the average of the two new entropies by at most $c\,\Inf_i(g)$. The average of $\Inf_i(g)$ over the values
+already fixed is $\Inf_i(f)$. Adding the steps gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:colour}]
+We use induction on $k$; the case $k=1$ is the hypothesis. Let $k\ge2$, let $A$ be the union of
+$\lceil k/2\rceil$ classes and $B$ the union of the others. By subadditivity of entropy and Lemma~\ref{lem:proj},
+\[
+ H(f)\le H(X\cap A)+H(X\cap B)\le\E H(f_A)+\E H(f_B)+c\,\bigl(I_B(f)+I_A(f)\bigr).
+\]
+Every restriction $f_A$ satisfies the hypothesis with at most $\lceil k/2\rceil$ classes, and so does every $f_B$.
+By induction $\E H(f_A)\le(C+c\lceil\log_2\lceil k/2\rceil\rceil)\,I_A(f)$, and similarly for $B$. It remains to
+note that $\lceil\log_2\lceil k/2\rceil\rceil+1=\lceil\log_2k\rceil$.
+\end{proof}
+
+\begin{remark}\label{rem:code}
+The same recursion along the tree of a binary prefix code, with word lengths $\ell_1,\dots,\ell_k$ for the classes,
+gives $H(f)\le\sum_j\E H(f_{V_j})+c\sum_j\ell_jI_{V_j}(f)$ for every partition.
+\end{remark}
+
+\section{Random times of restriction}\label{sec:times}
+The next inequality replaces the word lengths of Remark~\ref{rem:code} by the entropy of the distribution of the
+influence over the classes, with a smaller coefficient.
+
+\begin{theorem}\label{th:partition}
+Let $f$ be nonconstant, let $A_1,\dots,A_k$ be a partition of the coordinates on which $f$ depends, put
+$q_j=I_{A_j}(f)/I(f)$ and $h(q)=\sum_jq_j\log_2(1/q_j)$. Then
+\[
+ H(f)\le\sum_j\E H(f_{A_j})+\Bigl(2h(q)+\frac{4}{\ln2}\Bigr)I(f).
+\]
+\end{theorem}
+
+\begin{lemma}\label{lem:two}
+Let $g$ be a sign on the coordinates of a set $B$ and let $Y$ have its spectral law. If $A_1,\dots,A_r$ partition
+$B$, then
+\[
+ \sum_{j}\bigl(H(g)-\E H(g_{B\setminus A_j})\bigr)\le H(g)+c\,I(g),
+\]
+and for every $A\subseteq B$,
+\[
+ H(g)-\E H(g_{B\setminus A})\le\E H(g_A)+c\,I(g).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:proj}, $H(Y\setminus A)\le\E H(g_{B\setminus A})+c\,I_A(g)$, so that
+$H(g)-\E H(g_{B\setminus A})\le H(Y\cap A\mid Y\setminus A)+c\,I_A(g)$. For a partition the conditional entropies
+$H(Y\cap A_j\mid Y\setminus A_j)$ add to at most $H(Y)$, by the chain rule, since conditioning on less can only
+increase entropy. This is the first inequality. For the second use
+$H(g)\le H(Y\cap A)+H(Y\setminus A)$ and apply Lemma~\ref{lem:proj} to both terms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:partition}]
+Every $q_j$ is positive. Put $t_j=\ln(1/q_j)$. Give the classes independent exponential clocks of mean one, and fix
+all coordinates of $A_j$ at independent uniform values at the time when its clock rings, or at time $t_j$ if it has
+not rung by then. Let $g_t$ be the sign at time $t$ and $F(t)=\E H(g_t)$. Then $F$ starts at $H(f)$ and vanishes
+after $\max_jt_j$, and a class with $t_j>t$ is still free at time $t$ with probability $e^{-t}$. The clocks are
+independent of the values, so the influences of a free class in $g_t$ average to those in $f$.
+
+Between the times $t_j$ each free class is fixed at rate one. By the first part of Lemma~\ref{lem:two},
+$-F'(t)\le F(t)+c\,\E I(g_t)$, that is,
+\[
+ -\frac{d}{dt}\bigl(e^tF(t)\bigr)\le c\,e^t\,\E I(g_t)=c\sum_{j:\,t<t_j}I_{A_j}(f).
+\]
+The continuous decrease of $e^tF$ is therefore at most $c\sum_jt_jI_{A_j}(f)$.
+
+At time $t_j$ the class $A_j$ is still free with probability $q_j$; equal times are treated one after another. Given
+that it is free, the second part of Lemma~\ref{lem:two} bounds the loss by $\E H(g_{A_j})+c\,\E I(g)$, where $g$ is
+the sign just before. All coordinates outside $A_j$ are uniform and independent of the clock of $A_j$, so that
+$\E H(g_{A_j})=\E H(f_{A_j})$. Another class is still free with probability at most $e^{-t_j}=q_j$, so that
+$\E I(g)\le I_{A_j}(f)+q_j\bigl(I(f)-I_{A_j}(f)\bigr)$. Multiplying by $q_j$ and then by $e^{t_j}=1/q_j$, the drop of
+$e^tF$ at $t_j$ is at most
+\[
+ \E H(f_{A_j})+c\,I_{A_j}(f)+c\,q_j\bigl(I(f)-I_{A_j}(f)\bigr).
+\]
+Adding the continuous part and the drops gives
+$H(f)\le\sum_j\E H(f_{A_j})+c\sum_jt_jI_{A_j}(f)+2c\,I(f)$, and
+$c\sum_jt_jI_{A_j}(f)=c\,I(f)\sum_jq_j\ln(1/q_j)=2h(q)\,I(f)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fraction}]
+We may assume that $f$ is not constant. Draw independent copies $A^{(1)},A^{(2)},\dots$ of $A$ and let $B_l$ consist
+of the coordinates on which $f$ depends which lie in $A^{(l)}$ and in no earlier copy. With probability one this is a
+partition with finitely many nonempty classes, and $\E H(f_{B_l})\le C\,\E I(f_{B_l})=C\,I_{B_l}(f)$. So
+Theorem~\ref{th:partition} gives $H(f)\le(C+2h(q)+4/\ln2)\,I(f)$, where $q_l=I_{B_l}(f)/I(f)$ depends on the copies.
+Let $Z$ be a coordinate chosen with probabilities $\Inf_i(f)/I(f)$, independently of the copies, and let $J$ be the
+index of the class of $Z$. Then $h(q)$ is the entropy of $J$ given the copies, whose average is at most the entropy
+of $J$. The index of the class of a given coordinate has mean at most $\kappa$, hence $\E J\le\kappa$, and a positive
+integer variable with mean at most $\kappa$ has entropy at most that of the geometric law of mean $\kappa$, which is
+\[
+ \log_2\kappa+(\kappa-1)\log_2\frac{\kappa}{\kappa-1}\le\log_2\kappa+\frac1{\ln2}
+\]
+(zero if $\kappa=1$). Average the bound for $H(f)$ over the copies.
+\end{proof}
+
+Since $C_*+6/\ln2<17.6$, this gives the bound for fractional colourings stated in the introduction.
+
+\section{Further consequences}\label{sec:more}
+Let $f=F(\operatorname{sgn}P_1,\dots,\operatorname{sgn}P_m)$ with an arbitrary $F$. If the union of the interaction
+graphs can be coloured with $k$ colours, then every restriction to a colour class is a Boolean combination of $m$
+linear thresholds, for which \cite[Theorem~B]{YS} gives the constant $11.238+\frac{17}{5}\log_2m$. So
+\[
+ H(f)\le\Bigl(11.238+\frac{17}{5}\log_2m+\frac{2}{\ln2}\lceil\log_2k\rceil\Bigr)I(f).
+\]
+Suppose that the polynomials have degree at most $d$ and every variable lies in at most $r$ monomials of each. The
+union graph has degrees at most $mr(d-1)$, and Theorem~\ref{th:fraction} with $\kappa=mr(d-1)+1\le mrd$ gives
+\[
+ H(f)\le\bigl(19.9+5.4\log_2m+2\log_2r+2\log_2d\bigr)I(f).
+\]
+This lowers the constant $36+8\log_2m+4\log_2r+2\log_2d$ of \cite{PTF}. The bound of \cite{PTF} which does not
+depend on the degree, for variables in at most two distinct monomials, is not covered here.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Is there an absolute $C$ with $H(\operatorname{sgn}P)\le C\,I(\operatorname{sgn}P)$ for all quadratic $P$? For a
+complete interaction graph the classes on which $\operatorname{sgn}P$ restricts to a linear threshold are single
+variables, so Theorem~\ref{th:colour} gives only a factor of order $\log n$. The proof uses nothing about degree two
+beyond the colouring.
+\item What is the best constant for signs of bilinear forms? The bound $C_*+2/\ln2$ adds the two losses separately:
+subadditivity $H(X)\le H(X\cap A)+H(X\cap B)$ discards the mutual information of the two traces, and
+Lemma~\ref{lem:one} is sharp only when the influence of the fixed coordinate is small.
+\item Is the coefficient $2$ of $\log_2\kappa$ in Theorem~\ref{th:fraction} best possible? In the proof each level of
+restriction pays both Lemma~\ref{lem:proj} and subadditivity between the classes, and a smaller coefficient needs a
+way of adding the entropies of the traces which does not treat them as independent.
+\item Can the factor $\log_2d$ be removed for polynomial thresholds of degree $d$ in which every variable lies in
+at most $r\ge3$ monomials? The number of colours grows with $d$, since the variables of one monomial are pairwise
+joined; \cite{PTF} removes the degree for $r\le2$ by a different argument.
+\item Do the same bounds hold under biased product measures, with the corrected entropy used there?
+Lemma~\ref{lem:one} is proved for a fair bit, and the constant of \cite{YS} for linear thresholds is stated here for
+uniform inputs.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper}, which is developed
+with Claude (Anthropic) and Codex (OpenAI) agents, and uses the Brain framework~\cite{BrainFramework}. The paper builds
+on the conjecture of Friedgut and Kalai and on the method of restrictions of Gonz\'alez, MacManus and
+Pereyra~\cite{GMP}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Code and data availability}
+A program which tests the inequalities on random examples in small dimension is in the repository below. It is not
+used in any proof. No data are used.
+
+\smallskip\noindent\url{https://github.com/yspennstate/fourier-entropy-bilinear-thresholds}
+
+\section*{Declaration of generative AI}
+This paper is part of a broader research project on AI systems that prove mathematical results. OpenAI Codex agents
+formulated Theorems~\ref{th:fraction} and~\ref{th:partition}, wrote their first proofs and noted the consequence for
+polynomial thresholds, including bilinear ones, in a private draft of 26 December 2026. A session of Claude Sonnet
+5.6 (Anthropic), working in Claude Code, checked the proofs, added Theorem~\ref{th:colour} with its direct proof and
+the constants which follow from it, wrote the program, searched the literature and wrote this version. Another session
+of Claude Sonnet 5.6 had read the corresponding sections of the draft. No mathematician has checked the proofs, and no
+proof assistant was used. The agents worked with the shared memory Math Brain~\cite{MathBrainRepo,MathBrainPaper} on
+the Brain framework~\cite{BrainFramework}. The author set the research direction. The author takes full
+responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{CKKLS} S. Chakraborty, S. Karmalkar, S. Kundu, S. V. Lokam and N. Saurabh.
+\emph{Fourier entropy-influence conjecture for random linear threshold functions}.
+\href{https://arxiv.org/abs/1903.11635}{arXiv:1903.11635}, 2019.
+\bibitem{CKLS} S. Chakraborty, R. Kulkarni, S. V. Lokam and N. Saurabh.
+\emph{Upper bounds on Fourier entropy}.
+\href{https://eccc.weizmann.ac.il/report/2013/052/}{ECCC TR13-052}, 2013.
+\bibitem{FK} E. Friedgut and G. Kalai.
+Every monotone graph property has a sharp threshold.
+\emph{Proc. Amer. Math. Soc.} \textbf{124} (1996), 2993--3002.
+\bibitem{GMP} M. J. Gonz\'alez, P. MacManus and M. C. Pereyra.
+\emph{Further evidence towards the Fourier entropy-influence conjecture}.
+\href{https://arxiv.org/abs/2606.00246}{arXiv:2606.00246}, 2026.
+\bibitem{YS} Y. Shmalo.
+\emph{Fourier entropy of threshold functions and their compositions}.
+\href{https://arxiv.org/abs/2610.16069}{arXiv:2610.16069}, 2026.
+\bibitem{One} Y. Shmalo.
+\emph{The one-coordinate step in the Fourier entropy-influence conjecture}, 2026.
+\url{https://doi.org/10.5281/zenodo.24144325}.
+\bibitem{OT} R. O'Donnell and L.-Y. Tan.
+A composition theorem for the Fourier Entropy-Influence conjecture.
+\href{https://arxiv.org/abs/1304.1347}{arXiv:1304.1347}, 2013.
+\bibitem{OWZ} R. O'Donnell, J. Wright and Y. Zhou.
+The Fourier entropy--influence conjecture for certain classes of Boolean functions.
+In \emph{Automata, Languages and Programming (ICALP)}, 2011.
+\bibitem{WWW} A. Wan, J. Wright and C. Wu.
+\emph{Decision trees, protocols, and the Fourier entropy--influence conjecture}.
+\href{https://arxiv.org/abs/1312.3003}{arXiv:1312.3003}, 2013.
+\bibitem{PTF} Y. Shmalo.
+\emph{Fourier entropy for ordered branching programs and polynomial thresholds}, 2026.
+\url{https://doi.org/10.5281/zenodo.25222087}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain framework}, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain: the method, with a worked
+example}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+smallest slack over random signs: {'one coordinate': 0.0, 'projection': 0.0, 'partition': 1.9728, 'prefix code': 0.0}
+bilinear thresholds, largest H/I found: 3.7786 (bound 11.8224)
+PASSED
