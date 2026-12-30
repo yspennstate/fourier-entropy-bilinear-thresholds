@@ -9,7 +9,8 @@ For a sign f on the discrete cube let H be the Fourier entropy in bits and I the
   H <= (8.937 + (2/ln 2) ceil(log2 k)) I;
 - if its fractional chromatic number is at most kappa, then H <= (17.6 + 2 log2 kappa) I.
 
-The bounds use the inequality for linear threshold functions from arXiv:2610.16069, a preprint. The Fourier
+The bounds use the inequality for linear threshold functions from arXiv:2610.16069, a preprint. With the constant
+6.9103 of zenodo.24881231, also a preprint, the bound for bilinear forms is 9.80. The Fourier
 entropy-influence conjecture of Friedgut and Kalai remains open, also for quadratic thresholds. The results are not
 checked by a mathematician or a proof assistant.
 
