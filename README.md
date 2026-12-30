@@ -4,7 +4,7 @@
 
 For a sign f on the discrete cube let H be the Fourier entropy in bits and I the total influence. The paper shows:
 
-- every sign of a bilinear form with linear terms, sgn(x^T M y + a.x + b.y - theta), has H < 11.83 I;
+- every sign of a bilinear form with linear terms, sgn(x^T M y + a.x + b.y - theta), has H <= 11.83 I;
 - if the interaction graph of a polynomial P can be coloured with k colours, then sgn P has
   H <= (8.937 + (2/ln 2) ceil(log2 k)) I;
 - if its fractional chromatic number is at most kappa, then H <= (17.6 + 2 log2 kappa) I.

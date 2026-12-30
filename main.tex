@@ -21,7 +21,7 @@ partnership with Axia (BRAG Research Partnership).}}
 \maketitle
 \begin{abstract}
 We show that the sign of every bilinear form with linear terms satisfies the Fourier entropy--influence inequality:
-its Fourier entropy is less than $11.83$ times its total influence, whatever the matrix. More generally this holds
+its Fourier entropy is at most $11.83$ times its total influence, whatever the matrix. More generally this holds
 for polynomial threshold functions of every degree whose interaction graph has bounded chromatic number, with a
 constant which grows like the logarithm of that number. The proof splits the coordinates into two parts, adds the
 entropies of the two sets of Fourier coefficients, and applies to each part the inequality for linear threshold
@@ -47,7 +47,10 @@ probability for random linear thresholds and wrote that their techniques do not 
 thresholds of degree $2$; the general entropy bounds for thresholds of degree $d$ grow with the dimension
 \cite{CKLS,CKKLS}. For all linear threshold functions the inequality was proved in~\cite[Theorem~A]{YS}, a preprint,
 with a constant $C_*<8.937$; that theorem is the only outside input of Theorem~\ref{th:colour}. Polynomial thresholds
-in which every variable lies in a bounded number of monomials were treated in~\cite{PTF}.
+in which every variable lies in a bounded number of monomials were treated in~\cite{PTF,Adaptive}.
+
+We prove that the inequality passes from the restrictions of a sign to the sign itself when the coordinates fall into
+boundedly many classes.
 
 \begin{theorem}\label{th:colour}
 Let the coordinates be partitioned into classes $V_1,\dots,V_k$, and let $C\ge0$ be such that $H(g)\le C\,I(g)$ for
@@ -70,7 +73,7 @@ $m\times n$ matrix $M$, all vectors $a\in\mathbb R^m$, $b\in\mathbb R^n$ and eve
  f(x,y)=\operatorname{sgn}\bigl(x^{\mathsf T}My+a\cdot x+b\cdot y-\theta\bigr),\qquad
  x\in\{-1,1\}^m,\ y\in\{-1,1\}^n,
 \]
-satisfies $H(f)<11.83\,I(f)$.
+satisfies $H(f)\le11.83\,I(f)$.
 \end{corollary}
 \begin{proof}[Proof of Corollary~\ref{cor:ptf}]
 Apply Theorem~\ref{th:colour} with the colour classes and $C=C_*$: on each class the restrictions of $f$ are linear
@@ -82,6 +85,11 @@ For example the energy of an Ising system on a bipartite graph, with arbitrary c
 with a level $\theta$, is such a function. The degree of $P$ plays no role in Corollary~\ref{cor:ptf}: what counts is
 the number of colours. If every variable lies in at most $r$ monomials of degree at most $d$, then $r(d-1)+1$ colours
 suffice.
+
+In words, the argument is this. The set $X$ is the union of its traces on the two halves of the colour classes, so
+its entropy is at most the sum of the entropies of the traces. The trace on one half is distributed as the Fourier set
+of a restriction, averaged over the values of the fixed variables, and the averaging adds at most $2/\ln2$ bits of
+entropy per unit of influence of those variables. One then halves again.
 
 For a large number of colours a finer argument does better. It allows a random set of free coordinates in place of
 a colouring.
@@ -132,6 +140,10 @@ the sum being over $T$ with $w>0$. Here $\varphi(a)\le1-\sqrt{1-a^2}$ on $[0,1]$
 with their first derivatives, and the second derivatives are $(1-a^2)^{-1}\le(1-a^2)^{-3/2}$. Hence
 $w\,\varphi(a)\le w-|u^2-v^2|=2\min(u^2,v^2)\le2v^2$, and $\sum_Tv^2=\Inf_i(f)$.
 \end{proof}
+
+The lemma bounds the entropy of $X\setminus\{i\}$ and not $H(f)$ itself. If every nonconstant sign had a
+relevant coordinate $i$ with $H(f)-\frac12H(g_+)-\frac12H(g_-)\le K\,\Inf_i(f)$, with an absolute $K$, the conjecture would
+follow by induction on the dimension~\cite{GMP}.
 
 \begin{lemma}\label{lem:proj}
 For every set $A$ of coordinates, $H(X\cap A)\le\E H(f_A)+c\,I_{A^{\mathsf c}}(f)$.
@@ -249,8 +261,10 @@ union graph has degrees at most $mr(d-1)$, and Theorem~\ref{th:fraction} with $\
 \[
  H(f)\le\bigl(19.9+5.4\log_2m+2\log_2r+2\log_2d\bigr)I(f).
 \]
-This lowers the constant $36+8\log_2m+4\log_2r+2\log_2d$ of \cite{PTF}. The bound of \cite{PTF} which does not
-depend on the degree, for variables in at most two distinct monomials, is not covered here.
+This lowers the constant $36+8\log_2m+4\log_2r+2\log_2d$ of \cite{PTF}. Bounds which do not depend on the degree are
+known when few monomials contain each variable: at most two distinct monomials in \cite{PTF}, and at most four distinct
+monomials in the union of the polynomials in \cite[Theorem~1]{Adaptive}, where the constant is $14000+528\log_2m$.
+Those results are not covered here; the constant above is smaller than $14000+528\log_2m$ unless $d$ is very large.
 
 \section*{Open problems}
 \begin{enumerate}
@@ -265,8 +279,8 @@ Lemma~\ref{lem:one} is sharp only when the influence of the fixed coordinate is 
 restriction pays both Lemma~\ref{lem:proj} and subadditivity between the classes, and a smaller coefficient needs a
 way of adding the entropies of the traces which does not treat them as independent.
 \item Can the factor $\log_2d$ be removed for polynomial thresholds of degree $d$ in which every variable lies in
-at most $r\ge3$ monomials? The number of colours grows with $d$, since the variables of one monomial are pairwise
-joined; \cite{PTF} removes the degree for $r\le2$ by a different argument.
+at most $r\ge5$ distinct monomials? The number of colours grows with $d$, since the variables of one monomial are
+pairwise joined; \cite{Adaptive} removes the degree for $r\le4$ by a different argument.
 \item Do the same bounds hold under biased product measures, with the corrected entropy used there?
 Lemma~\ref{lem:one} is proved for a fair bit, and the constant of \cite{YS} for linear thresholds is stated here for
 uniform inputs.
@@ -336,6 +350,9 @@ In \emph{Automata, Languages and Programming (ICALP)}, 2011.
 \bibitem{PTF} Y. Shmalo.
 \emph{Fourier entropy for ordered branching programs and polynomial thresholds}, 2026.
 \url{https://doi.org/10.5281/zenodo.25222087}.
+\bibitem{Adaptive} Y. Shmalo.
+\emph{Fourier entropy for adaptive branching programs and polynomial thresholds}, 2026.
+\url{https://doi.org/10.5281/zenodo.25501844}.
 \bibitem{BrainFramework} Y. Shmalo, \emph{Brain framework}, 2026,
 \url{https://github.com/yspennstate/brain-framework-public}.
 \bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain: the method, with a worked
