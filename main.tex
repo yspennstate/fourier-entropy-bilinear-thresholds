@@ -21,7 +21,7 @@ partnership with Axia (BRAG Research Partnership).}}
 \maketitle
 \begin{abstract}
 We show that the sign of every bilinear form with linear terms satisfies the Fourier entropy--influence inequality:
-its Fourier entropy is at most $11.83$ times its total influence, whatever the matrix. More generally this holds
+its Fourier entropy is at most $9.80$ times its total influence, whatever the matrix. More generally this holds
 for polynomial threshold functions of every degree whose interaction graph has bounded chromatic number, with a
 constant which grows like the logarithm of that number. The proof splits the coordinates into two parts, adds the
 entropies of the two sets of Fourier coefficients, and applies to each part the inequality for linear threshold
@@ -46,7 +46,8 @@ passes through composition. Chakraborty, Karmalkar, Kundu, Lokam and Saurabh~\ci
 probability for random linear thresholds and wrote that their techniques do not seem to generalize even to polynomial
 thresholds of degree $2$; the general entropy bounds for thresholds of degree $d$ grow with the dimension
 \cite{CKLS,CKKLS}. For all linear threshold functions the inequality was proved in~\cite[Theorem~A]{YS}, a preprint,
-with a constant $C_*<8.937$; that theorem is the only outside input of Corollary~\ref{cor:ptf}. A later preprint
+with a constant $C_*<8.937$; that theorem is the only outside input of Corollary~\ref{cor:ptf}, except for its last
+bound. A later preprint
 lowers the constant for linear thresholds to $6.9103$~\cite[Theorem~1]{Reg} and, in the bound for Boolean combinations
 used in Section~\ref{sec:more}, $11.238$ to $8.9083$~\cite[Theorem~4]{Reg}. With these values $C_*$ and $11.238$ may
 be replaced below, and the constant for bilinear forms becomes $9.80$. Polynomial thresholds
@@ -76,12 +77,13 @@ $m\times n$ matrix $M$, all vectors $a\in\mathbb R^m$, $b\in\mathbb R^n$ and eve
  f(x,y)=\operatorname{sgn}\bigl(x^{\mathsf T}My+a\cdot x+b\cdot y-\theta\bigr),\qquad
  x\in\{-1,1\}^m,\ y\in\{-1,1\}^n,
 \]
-satisfies $H(f)\le11.83\,I(f)$.
+satisfies $H(f)\le11.83\,I(f)$, and with the constant of~\cite[Theorem~1]{Reg} for linear thresholds
+$H(f)\le9.80\,I(f)$.
 \end{corollary}
 \begin{proof}[Proof of Corollary~\ref{cor:ptf}]
 Apply Theorem~\ref{th:colour} with the colour classes and $C=C_*$: on each class the restrictions of $f$ are linear
 thresholds, so \cite[Theorem~A]{YS} applies. For the bilinear sign the classes are the variables $x$ and the variables
-$y$, and $C_*+2/\ln2<11.83$.
+$y$, and $C_*+2/\ln2<11.83$. By~\cite[Theorem~1]{Reg} one may also take $C=6.9103$, and $6.9103+2/\ln2<9.80$.
 \end{proof}
 
 For example the energy of an Ising system on a bipartite graph, with arbitrary couplings and external field, compared
